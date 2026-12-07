@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Sève – Lyon</title>
+<meta name="claude:search" content="Site de démonstration d'une boutique-atelier de cosmétiques naturels fictive à Lyon. On y parcourt les produits, on les ajoute à un panier, on réserve un atelier et on trouve les horaires de la boutique. Style rose poudré et aubergine, avec une illustration d'étagère de flacons. Exemple de site vitrine et e-shop pour petite boutique ou artisan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@400;500;600&display=swap">
+<style>
+/* VOICE: chaleureux, artisanal, soigné – une petite maison lyonnaise
+   IDEA: l'étagère de l'atelier, vue depuis la vitrine
+   PICTURE: flacons et pots en SVG sur une étagère, lumière douce de vitrine
+   COLOUR and TYPE: rose poudré dominant, aubergine profond, safran en accent; Cormorant + Outfit
+   LAYOUT: bandes pleine largeur, du menu au pied de page, panier en tiroir */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6e3dd,#22131b);--bg2:light-dark(#fff8f5,#2d1a24);--ink:light-dark(#2e1822,#f6e3dd);
+--soft:light-dark(#6d4f5b,#cfb3bc);--deep:light-dark(#3a1f2b,#140a10);--on-deep:#f6e3dd;--acc:#e9a23b;--line:light-dark(#e6c9c0,#4a2f3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6vw,68px)}h2{font-size:clamp(32px,4vw,46px)}h3{font-size:24px}
+p{margin:0}a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+button,input,select{font:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:0;background:var(--deep);color:var(--on-deep);font-weight:600;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px currentColor}
+.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:700;text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:22px;flex-wrap:wrap}nav .links a{text-decoration:none;color:var(--soft);font-weight:500}nav .links a:hover{color:var(--ink)}
+.cartbtn{position:relative}.count{background:var(--acc);color:#2e1822;border-radius:999px;font-size:13px;padding:0 8px;font-weight:700}
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lead{font-size:18px;color:var(--soft);margin:18px 0 28px;max-width:34em}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;color:var(--soft);font-size:15px}.facts b{display:block;color:var(--ink);font-size:17px}
+.scene{border-radius:28px;overflow:hidden;aspect-ratio:5/4;background:var(--deep)}
+.scene svg{display:block;width:100%;height:100%}
+/* products */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--deep);color:var(--on-deep);border-color:var(--deep)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.card{background:var(--bg2);border-radius:22px;padding:14px 14px 18px;display:flex;flex-direction:column;gap:8px}
+.card .ph{border-radius:16px;aspect-ratio:1;display:grid;place-items:center}
+.card .ph svg{width:62%;height:62%}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto}
+.price{font-weight:600;white-space:nowrap}.tag{font-size:13px;color:var(--soft)}
+.add{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--deep);color:var(--on-deep);font-weight:600;cursor:pointer}
+/* atelier */
+.dark{background:var(--deep);color:var(--on-deep)}
+.dark .soft{color:#cfb3bc}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.steps{display:grid;gap:22px;margin-top:8px}
+.step{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:start}
+.step svg{width:48px;height:48px}
+.step h3{font-size:22px;margin-bottom:4px}
+/* booking */
+form{background:var(--bg2);color:var(--ink);border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input,select{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font-size:16px}
+.ok{background:#e9a23b33;border-radius:12px;padding:12px 14px;display:none}
+/* visit */
+.visit{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.box{background:var(--bg2);border-radius:22px;padding:24px}
+.hours{width:100%;border-collapse:collapse;margin-top:10px}.hours td{padding:6px 0;border-bottom:1px solid var(--line)}.hours td:last-child{text-align:right;white-space:nowrap}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:600;min-height:28px}details p{color:var(--soft);margin-top:8px}
+footer{background:var(--deep);color:var(--on-deep)}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer small{color:#cfb3bc}
+/* drawer */
+.drawer{position:fixed;inset:0 0 0 auto;width:min(400px,100%);background:var(--bg2);z-index:40;transform:translateX(105%);transition:transform .35s ease,visibility .35s;visibility:hidden;display:flex;flex-direction:column}
+.drawer.open{transform:none;visibility:visible;box-shadow:-20px 0 60px #0003}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.lines{flex:1;overflow:auto;padding:10px 20px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.qty{display:flex;gap:6px;align-items:center}.qty button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.drawer .total{padding:18px 20px;border-top:1px solid var(--line);display:grid;gap:12px}
+.close{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--ink);font-size:24px;cursor:pointer}
+.veil{position:fixed;inset:0;background:#0006;z-index:30;opacity:0;pointer-events:none;transition:opacity .3s}.veil.open{opacity:1;pointer-events:auto}
+.demo{font-size:13px;text-align:center;padding:8px;background:var(--acc);color:#2e1822}
+@media(max-width:820px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}nav .links{order:3;width:100%;gap:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drawer,.veil{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo">Site de démonstration réalisé par Meriam Hammami — la marque Atelier Sève est fictive.</div>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Atelier Sève</a>
+  <div class="links"><a href="#produits">Boutique</a><a href="#atelier">L'atelier</a><a href="#reserver">Ateliers DIY</a><a href="#visite">Nous trouver</a></div>
+  <button class="btn cartbtn" id="openCart" aria-label="Ouvrir le panier">Panier <span class="count" id="count">0</span></button>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <h1>Des soins naturels, fabriqués à la main sur les pentes de la Croix-Rousse</h1>
+    <p class="lead">Savons saponifiés à froid, baumes et huiles de soin préparés en petites séries dans notre atelier-boutique. Commandez en ligne, retirez en boutique ou recevez chez vous.</p>
+    <div class="cta"><a class="btn" href="#produits">Découvrir la boutique</a><a class="btn alt" href="#reserver">Réserver un atelier</a></div>
+    <div class="facts"><span><b>Retrait gratuit</b>en boutique sous 24 h</span><span><b>Livraison</b>offerte dès 45 €</span><span><b>Petites séries</b>fabriquées à Lyon</span></div>
+  </div>
+  <div class="scene" aria-label="Illustration : étagère de flacons et de pots dans la vitrine de l'atelier">
+    <svg viewBox="0 0 500 400" role="img">
+      <defs>
+        <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3344"/><stop offset="1" stop-color="#3a1f2b"/></linearGradient>
+        <radialGradient id="sun" cx=".75" cy=".15" r=".8"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9a23b"/><stop offset=".55" stop-color="#f5c06b"/><stop offset="1" stop-color="#c47f1f"/></linearGradient>
+        <linearGradient id="pink" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3cfc5"/><stop offset=".6" stop-color="#fbe4dd"/><stop offset="1" stop-color="#d9aea3"/></linearGradient>
+        <linearGradient id="amber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a3b1c"/><stop offset=".5" stop-color="#a8572a"/><stop offset="1" stop-color="#5e2c14"/></linearGradient>
+        <g id="leaf"><path d="M0 0 C 10 -18 30 -20 40 -14 C 30 -4 14 2 0 0Z" fill="#8fae7c"/></g>
+      </defs>
+      <rect width="500" height="400" fill="url(#win)"/>
+      <rect width="500" height="400" fill="url(#sun)"/>
+      <path d="M40 0 V400 M250 0 V250 M460 0 V400" stroke="#ffffff10" stroke-width="10"/>
+      <g transform="translate(330 70)"><path d="M0 0 C -30 40 -10 90 -40 130" stroke="#8fae7c" stroke-width="3" fill="none"/>
+        <use href="#leaf" transform="translate(-8 30) rotate(-30)"/><use href="#leaf" transform="translate(-22 70) rotate(200) scale(.9)"/><use href="#leaf" transform="translate(-30 105) rotate(-20) scale(.8)"/></g>
+      <!-- shelf -->
+      <rect x="20" y="300" width="460" height="16" rx="4" fill="#c9957d"/><rect x="20" y="314" width="460" height="10" fill="#8a5a46"/>
+      <ellipse cx="250" cy="302" rx="230" ry="6" fill="#0000002a"/>
+      <!-- tall bottle -->
+      <g transform="translate(70 150)"><rect x="18" y="0" width="22" height="26" rx="4" fill="#2e1822"/><path d="M8 40 Q8 26 29 26 Q50 26 50 40 V150 H8Z" fill="url(#amber)"/><rect x="14" y="70" width="30" height="46" rx="4" fill="#f6e3dd"/><path d="M14 40 V140" stroke="#ffffff55" stroke-width="4" stroke-linecap="round"/></g>
+      <!-- dropper -->
+      <g transform="translate(150 200)"><circle cx="20" cy="2" r="10" fill="#2e1822"/><rect x="12" y="8" width="16" height="18" fill="#2e1822"/><rect x="0" y="26" width="40" height="74" rx="10" fill="url(#glass)"/><rect x="6" y="50" width="28" height="30" rx="3" fill="#fff8f5"/><path d="M6 34 V92" stroke="#ffffff66" stroke-width="3" stroke-linecap="round"/></g>
+      <!-- soap stack -->
+      <g transform="translate(215 252)"><rect x="0" y="24" width="80" height="24" rx="6" fill="#f3cfc5"/><rect x="6" y="0" width="70" height="24" rx="6" fill="#fff1e6"/><path d="M14 12 h40" stroke="#d9aea3" stroke-width="3" stroke-linecap="round"/><rect x="0" y="24" width="80" height="4" fill="#00000014"/></g>
+      <!-- jar -->
+      <g transform="translate(315 225)"><rect x="4" y="0" width="72" height="18" rx="5" fill="#2e1822"/><rect x="0" y="16" width="80" height="60" rx="12" fill="url(#pink)"/><rect x="14" y="32" width="52" height="26" rx="4" fill="#3a1f2b"/><path d="M22 45 h36" stroke="#e9a23b" stroke-width="3" stroke-linecap="round"/></g>
+      <!-- small bottle -->
+      <g transform="translate(410 220)"><rect x="12" y="0" width="16" height="20" rx="3" fill="#e9a23b"/><path d="M2 34 Q2 20 20 20 Q38 20 38 34 V80 H2Z" fill="#f6e3dd"/><path d="M8 34 V74" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".7"/></g>
+    </svg>
+  </div>
+</div></header>
+
+<section class="band" id="produits" style="background:var(--bg2)"><div class="wrap">
+  <div class="head"><h2>La boutique</h2>
+    <div class="filters" role="group" aria-label="Filtrer les produits" id="filters"></div></div>
+  <div class="grid" id="grid"></div>
+  <p class="tag" style="margin-top:18px">Produits et prix d'exemple pour la démonstration.</p>
+</div></section>
+
+<section class="band dark" id="atelier"><div class="wrap two">
+  <div><h2>Un atelier ouvert sur la rue</h2>
+    <p class="soft" style="margin-top:16px;font-size:18px">Derrière la vitrine, on pèse, on mélange et on laisse sécher les savons quatre semaines. Chaque produit porte le numéro de son lot et la date de sa fabrication.</p></div>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band" id="reserver"><div class="wrap two">
+  <div><h2>Ateliers DIY du samedi</h2>
+    <p style="margin-top:16px;color:var(--soft);font-size:18px">Deux heures pour fabriquer votre baume ou votre savon, et repartir avec. 6 personnes maximum, matériel fourni.</p>
+    <p style="margin-top:16px"><b>45 € par personne</b> · carte cadeau disponible</p></div>
+  <form id="book" novalidate>
+    <label>Atelier<select id="kind"><option>Baume à lèvres et baume mains</option><option>Savon saponifié à froid</option><option>Huile visage sur mesure</option></select></label>
+    <label>Date<select id="date"></select></label>
+    <label>Nombre de places<select id="seats"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+    <label>Prénom<input id="name" autocomplete="given-name" required></label>
+    <label>E-mail<input id="mail" type="email" autocomplete="email" required></label>
+    <button class="btn" type="submit">Réserver</button>
+    <p class="ok" id="ok" role="status"></p>
+  </form>
+</div></section>
+
+<section class="band" id="visite" style="background:var(--bg2)"><div class="wrap">
+  <h2 style="margin-bottom:28px">Nous trouver</h2>
+  <div class="visit">
+    <div class="box"><h3>L'atelier-boutique</h3><p style="margin-top:10px">Montée de la Grande-Côte<br>69001 Lyon<br>Métro Croix-Paquet</p></div>
+    <div class="box"><h3>Horaires</h3><table class="hours"><tbody id="hours"></tbody></table></div>
+    <div class="box"><h3>Questions fréquentes</h3><div id="faq"></div></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><div class="logo" style="color:var(--on-deep)">Atelier Sève</div><small>Cosmétiques naturels fabriqués à Lyon</small></div>
+  <div><small>Démo de site vitrine + e-shop<br>conçue par Meriam Hammami · Instagram @_meriamhammami_</small></div>
+</div></footer>
+
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-label="Panier" aria-hidden="true">
+  <header><h3>Votre panier</h3><button class="close" id="closeCart" aria-label="Fermer le panier">×</button></header>
+  <div class="lines" id="lines"></div>
+  <div class="total"><div style="display:flex;justify-content:space-between"><span>Total</span><b id="total">0,00 €</b></div>
+    <p class="tag" id="ship"></p>
+    <button class="btn" id="checkout">Commander</button><p class="tag" id="co" role="status"></p></div>
+</aside>
+
+<script>
+{
+const P=[
+ {id:'s1',n:'Savon lait d\'avoine',c:'Savons',p:8.5,t:'Peaux sensibles · 100 g',col:'#fff1e6',ic:'soap'},
+ {id:'s2',n:'Savon argile rose',c:'Savons',p:8.5,t:'Peaux mixtes · 100 g',col:'#f3cfc5',ic:'soap'},
+ {id:'b1',n:'Baume mains karité',c:'Baumes',p:14,t:'Pot verre · 50 ml',col:'#f6e3dd',ic:'jar'},
+ {id:'b2',n:'Baume à lèvres miel',c:'Baumes',p:6.5,t:'Stick · 5 g',col:'#ffe3b5',ic:'jar'},
+ {id:'h1',n:'Huile visage églantier',c:'Huiles',p:24,t:'Flacon pipette · 30 ml',col:'#ffd6a0',ic:'drop'},
+ {id:'h2',n:'Huile corps calendula',c:'Huiles',p:19,t:'Flacon ambré · 100 ml',col:'#e8c0a8',ic:'bottle'},
+ {id:'k1',n:'Coffret découverte',c:'Coffrets',p:32,t:'Savon, baume et huile',col:'#e6c9c0',ic:'box'},
+ {id:'k2',n:'Carte cadeau atelier',c:'Coffrets',p:45,t:'Un atelier DIY de 2 h',col:'#f5c06b',ic:'box'}];
+const IC={
+ soap:'<svg viewBox="0 0 100 100"><rect x="12" y="34" width="76" height="40" rx="12" fill="#3a1f2b" opacity=".12" transform="translate(4 6)"/><rect x="12" y="34" width="76" height="40" rx="12" fill="#fffaf6" stroke="#3a1f2b" stroke-width="3"/><path d="M28 54h44" stroke="#e9a23b" stroke-width="4" stroke-linecap="round"/></svg>',
+ jar:'<svg viewBox="0 0 100 100"><rect x="22" y="22" width="56" height="16" rx="5" fill="#3a1f2b"/><rect x="16" y="36" width="68" height="46" rx="12" fill="#fffaf6" stroke="#3a1f2b" stroke-width="3"/><rect x="28" y="48" width="44" height="20" rx="3" fill="#3a1f2b"/></svg>',
+ drop:'<svg viewBox="0 0 100 100"><circle cx="50" cy="14" r="9" fill="#3a1f2b"/><rect x="43" y="20" width="14" height="14" fill="#3a1f2b"/><rect x="30" y="34" width="40" height="56" rx="10" fill="#e9a23b" stroke="#3a1f2b" stroke-width="3"/><rect x="36" y="52" width="28" height="22" rx="3" fill="#fffaf6"/></svg>',
+ bottle:'<svg viewBox="0 0 100 100"><rect x="42" y="8" width="16" height="16" rx="3" fill="#3a1f2b"/><path d="M28 38q0-14 22-14t22 14v52H28z" fill="#a8572a" stroke="#3a1f2b" stroke-width="3"/><rect x="34" y="50" width="32" height="26" rx="3" fill="#fffaf6"/></svg>',
+ box:'<svg viewBox="0 0 100 100"><rect x="14" y="36" width="72" height="50" rx="6" fill="#fffaf6" stroke="#3a1f2b" stroke-width="3"/><rect x="10" y="26" width="80" height="16" rx="4" fill="#3a1f2b"/><path d="M50 26v60" stroke="#e9a23b" stroke-width="6"/></svg>'};
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+const $=id=>document.getElementById(id);
+let cat='Tout',cart={};
+try{cart=JSON.parse(localStorage.getItem('seve-cart')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('seve-cart',JSON.stringify(cart))}catch(e){}};
+const cats=['Tout',...new Set(P.map(p=>p.c))];
+function filters(){$('filters').innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('')}
+function grid(){$('grid').innerHTML=P.filter(p=>cat==='Tout'||p.c===cat).map(p=>`<article class="card"><div class="ph" style="background:${p.col}">${IC[p.ic]}</div><h3>${p.n}</h3><span class="tag">${p.t}</span><div class="row"><span class="price">${eur(p.p)}</span><button class="add" data-id="${p.id}">Ajouter</button></div></article>`).join('')}
+function render(){
+ const ids=Object.keys(cart).filter(k=>cart[k]>0);
+ const n=ids.reduce((s,k)=>s+cart[k],0),tot=ids.reduce((s,k)=>s+cart[k]*P.find(p=>p.id===k).p,0);
+ $('count').textContent=n;
+ $('lines').innerHTML=ids.length?ids.map(k=>{const p=P.find(x=>x.id===k);return `<div class="line"><b>${p.n}</b><span class="price">${eur(p.p*cart[k])}</span><span class="tag">${eur(p.p)} l'unité</span><span class="qty"><button data-q="-1" data-id="${k}" aria-label="Retirer un">−</button>${cart[k]}<button data-q="1" data-id="${k}" aria-label="Ajouter un">+</button></span></div>`}).join(''):'<p class="tag" style="padding:20px 0">Votre panier est vide. Les savons sont un bon début.</p>';
+ $('total').textContent=eur(tot);
+ $('ship').textContent=tot>=45?'Livraison offerte ✓':tot>0?`Plus que ${eur(45-tot)} pour la livraison offerte · retrait en boutique gratuit`:'';
+ $('checkout').disabled=!n;save()}
+function open(o){$('drawer').classList.toggle('open',o);$('veil').classList.toggle('open',o);$('drawer').setAttribute('aria-hidden',!o);if(o)$('closeCart').focus()}
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;filters();grid()});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;cart[b.dataset.id]=(cart[b.dataset.id]||0)+1;render();b.textContent='Ajouté ✓';setTimeout(()=>b.textContent='Ajouter',1200)});
+$('lines').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;cart[b.dataset.id]=Math.max(0,(cart[b.dataset.id]||0)+ +b.dataset.q);render()});
+$('openCart').onclick=()=>open(true);$('closeCart').onclick=()=>open(false);$('veil').onclick=()=>open(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+$('checkout').onclick=()=>{$('co').textContent='Démo : ici le client serait envoyé vers le paiement sécurisé (Stripe, PayPal ou Shopify).'};
+$('steps').innerHTML=[['Des matières simples','Huiles végétales bio, beurres bruts, argiles et plantes de producteurs de la région quand c\'est possible.','M24 6c10 8 14 18 10 28-6-2-12-8-10-28zM24 6c-10 8-14 18-10 28 6-2 12-8 10-28z'],['Fabriqué en petits lots','Une trentaine de pièces par fournée, pour des produits toujours frais.','M10 18h28v20H10zM14 10h20v8H14z'],['Retrait ou livraison','Commande prête en boutique sous 24 h, ou envoyée en colis recyclable.','M6 16h24v16H6zM30 22h8l4 6v4H30z']].map(([h,t,d])=>`<div class="step"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#e9a23b"/><path d="${d}" fill="none" stroke="#3a1f2b" stroke-width="3" stroke-linejoin="round" transform="translate(0 2)"/></svg><div><h3>${h}</h3><p class="soft">${t}</p></div></div>`).join('');
+$('hours').innerHTML=[['Lundi','Fermé'],['Mardi – vendredi','11 h – 19 h'],['Samedi','10 h – 19 h'],['Dimanche','Fermé']].map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+$('faq').innerHTML=[['Puis-je retirer ma commande en boutique ?','Oui, gratuitement, dès le lendemain de votre commande.'],['Vos produits sont-ils testés ?','Chaque recette a un dossier d\'évaluation de sécurité, comme l\'exige la réglementation cosmétique.'],['Faites-vous des coffrets pour les fêtes ?','Oui, et nous pouvons les personnaliser pour les entreprises.']].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+const d=new Date(),opts=[];for(let i=1;opts.length<6;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);if(x.getDay()===6)opts.push(x.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+' · 14 h')}
+$('date').innerHTML=opts.map(o=>`<option>${o}</option>`).join('');
+$('book').addEventListener('submit',e=>{e.preventDefault();const ok=$('ok');const nm=$('name').value.trim(),ml=$('mail').value.trim();
+ if(!nm||!/^\S+@\S+\.\S+$/.test(ml)){ok.style.display='block';ok.textContent='Merci d\'indiquer votre prénom et un e-mail valide.';return}
+ ok.style.display='block';ok.textContent=`Merci ${nm} ! (Démo) ${$('seats').value} place(s) pour « ${$('kind').value} », ${$('date').value}. La confirmation partirait vers ${ml}.`});
+filters();grid();render();
+}
+</script>
+</body>
+</html>
